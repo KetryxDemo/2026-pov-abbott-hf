@@ -1,61 +1,70 @@
 ---
 itemId: unit-cp-2
 itemType: Software Item Spec
-itemTitle: Trend Chart Rendering Unit
+itemTitle: Periodic Log Chart Rendering Unit
 Software item type: Function
 itemFulfills: KXITM3JE6QCPV6X82GA0XJRPR9BMAYT, KXITM6QYCMB27XW937A352M5E2CN4M0
 ---
 
-# Trend Chart Rendering Unit
+# Periodic Log Chart Rendering Unit
 
 ## Purpose
 
-The Trend Chart Rendering Unit renders the Patient Trend Dashboard
-(IFACE-CP-1): a multi-series chart of speed, flow, and filling-pressure-
-trend-proxy data, with sustained low-flow periods visually flagged for
-clinician review.
+The Periodic Log Chart Rendering Unit renders the History screen
+periodic log chart (IFACE-CP-1): a multi-series view of speed, estimated
+flow, power and pulsatility index over the selected window, with
+sustained low flow periods visually flagged for clinician review.
 
 ## Design description
 
-The unit consumes samples from the Telemetry Retrieval Unit and derives
+The unit consumes samples from the Pump Data Retrieval Unit and derives
 two things from them for display. First, it flags any period where
-estimated flow trends below an illustrative 3.0 L/min threshold
-(`SUSTAINED_LOW_FLOW_THRESHOLD_L_PER_MIN`, SWR-CP-2) by shading that
-region of the speed/flow series. This threshold is intentionally a
-separate constant from the pump controller firmware's own
-`LOW_FLOW_ALARM_THRESHOLD` (2.5 L/min, SWR-PCF-3) - they reference the
-same underlying physiological boundary but live in different subsystems
-with no direct trace link between them. When SWR-PCF-3's threshold
-changes, this constant is a same-domain ripple candidate worth reviewing
-for consistency, even though nothing forces that review automatically.
+estimated flow trends below the low flow limit
+(`SUSTAINED_LOW_FLOW_THRESHOLD_LPM`, illustrative 2.5 LPM, SWR-CP-2) by
+shading that region of the speed and flow series. This constant is
+intentionally held separately from the low flow limit preset on the
+System Controller itself, which may be configured at 2.5 LPM or 2.0 LPM
+and which is what actually raises the audible low flow alarm. The two
+reference the same underlying clinical boundary but live in different
+subsystems with no direct trace link between them, so a change to the
+controller-side preset is a same-domain ripple candidate worth reviewing
+for consistency here, even though nothing forces that review
+automatically.
 
-Second, the unit renders the filling-pressure-trend proxy series with
-its unit suffix displayed alongside every value (SWR-CP-3), since the
-proxy value is only meaningful to a clinician when correctly labeled
-with its illustrative unit (mmHg in this demo). This is the surface
-where FMEA-CP-1 materializes if the unit label is ever dropped - a
-clinician could misread an unlabeled number as a different scale
-entirely, mistaking a normal reading for an outlier or vice versa.
+Second, the unit renders estimated flow with its unit suffix displayed
+alongside every value (SWR-CP-3), since the value is only meaningful to
+a clinician when correctly labeled as LPM. This is the surface where
+FMEA-CP-1 materializes if the unit label is ever dropped - a clinician
+could misread an unlabeled number as a different scale entirely,
+mistaking a normal reading for an outlier or vice versa. The same rule
+applies to rpm for speed and W for power; pulsatility index is unitless
+and is labeled as PI, plotted on its own axis over the 1 to 10 range in
+which it is normally observed.
 
-Finally, the unit surfaces the data-age badge computed by the Telemetry
-Retrieval Unit's `isStale()` check, addressing FMEA-CP-3 (stale data
-shown without a freshness indicator).
+Client-side downsampling runs before plotting on long windows. The
+downsampling pass operates on values already in their display units, so
+the axis label and the plotted values cannot disagree.
+
+Finally, the unit surfaces the data-age badge computed by the Pump Data
+Retrieval Unit's `isStale()` check, addressing FMEA-CP-3 (a stale log
+window shown without a freshness indicator).
 
 ## Interfaces
 
 - Consumes: `ClinicalTelemetrySample[]` and staleness flag from the
-  Telemetry Retrieval Unit.
-- Produces: rendered Patient Trend Dashboard (IFACE-CP-1): shaded
-  low-flow periods, unit-labeled pressure-trend series, data-age badge.
+  Pump Data Retrieval Unit.
+- Produces: rendered History screen periodic log chart (IFACE-CP-1):
+  shaded low flow periods, unit-labeled series, data-age badge.
 
 ## Diagram
 
 ```mermaid
 flowchart TD
-    S[ClinicalTelemetrySample array] --> LF{flow < 3.0 L/min?}
-    LF -->|yes| SH[Shade period as low-flow]
+    S[ClinicalTelemetrySample array] --> LF{estimated flow < 2.5 LPM?}
+    LF -->|yes| SH[Shade period as low flow]
     LF -->|no| NS[No shading]
-    S --> PT[Render pressure-trend-proxy + unit suffix]
+    S --> DS[Client-side downsampling in display units]
+    DS --> PT[Render speed rpm, flow LPM, power W, PI 1-10 with unit labels]
     ST[isStale check] -->|true| BADGE[Show data-age badge]
     ST -->|false| NB[No badge]
 ```

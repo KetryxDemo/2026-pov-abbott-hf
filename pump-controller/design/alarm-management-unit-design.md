@@ -1,66 +1,73 @@
 ---
 itemId: unit-pcf-3
 itemType: Software Item Spec
-itemTitle: Alarm Management Unit
+itemTitle: Link Health Alarm Unit
 Software item type: Function
 itemFulfills: KXITM5FK6ZF5TRA85RR172M17E7NFN1
 ---
 
-# Alarm Management Unit
+# Link Health Alarm Unit
 
 ## Purpose
 
-The Alarm Management Unit detects sustained low-flow conditions and
-latches a Low Flow Alarm that drives the on-device LED and buzzer
-indicator (IFACE-PCF-2). It is the firmware-side control for HAZ-2
-(inflow occlusion / suction event).
+The Link Health Alarm Unit detects sustained degraded-link conditions on
+the wireless link between the HeartMate Touch tablet application and the
+System Controller, and latches a Degraded Link notification that the
+host application surfaces to the user (IFACE-PCF-2). It owns threshold
+evaluation and the debounce timer, and it is the Comms Layer control for
+HAZ-2 (a degraded or lost link that is not made visible to the user).
 
 ## Design description
 
-The unit is fed the smoothed flow estimate from the Flow Estimation Unit
-at 1 Hz. On each update, it compares the estimate against
-`LOW_FLOW_ALARM_THRESHOLD` (illustrative 2.5 L/min, expressed internally
-as 250 in L/min x100 fixed-point units, matching the Flow Estimation
-Unit's representation). A simple counter tracks consecutive seconds spent
-below threshold; once that counter exceeds the debounce window
-(illustrative 10 seconds), the alarm latches into `ALARM_STATE_LOW_FLOW`.
+The unit is fed the smoothed link quality score from the Link Quality
+Estimation Unit at 1 Hz. On each update, it compares the score against
+`DEGRADED_LINK_THRESHOLD` (illustrative value, expressed internally in
+the same fixed-point score units the Link Quality Estimation Unit
+publishes). A simple counter tracks consecutive seconds spent below
+threshold; once that counter exceeds the debounce window (illustrative
+10 seconds), the notification latches into
+`LINK_STATE_DEGRADED`.
 
-The debounce exists to avoid nuisance alarms from a brief, transient dip
-in the flow estimate (for example during a patient position change) while
-still catching a genuine sustained occlusion within a clinically
-reasonable window. Once latched, the alarm state persists regardless of
-subsequent flow readings until explicitly acknowledged on-device via
-`alarm_manager_acknowledge()` - this acknowledgment path is deliberately
-device-local only and is not exposed through the telemetry gateway to
-either the Clinician Portal or the Patient Companion App (see UC-3: the
-low-flow alarm response stays entirely on the medical device).
+The debounce exists to avoid nuisance notifications from a brief,
+transient dip in link quality (for example when the tablet is carried
+across the room during a procedure) while still making a genuine
+sustained degradation visible within a reasonable window. Once latched,
+the state persists regardless of subsequent link quality readings until
+explicitly acknowledged by the host application via
+`link_health_acknowledge()`.
 
-The alarm threshold constant is a controlled requirement value, not an
+This unit reports on the communication link only. It never raises,
+suppresses, clears or relays a clinical alarm: alarms about the pump
+itself are raised by the System Controller and are shown to the
+clinician on the Alarms screen of the HeartMate Touch App, independent
+of anything this unit latches.
+
+The threshold constant is a controlled requirement value, not an
 implementation detail: it is the direct expression of SWR-PCF-3's
-"below 2.5 L/min for more than 10 seconds" wording, and any change to
-that requirement is expected to flow through as a change to this
-constant, with corresponding re-verification of TC-PCF-3 and TC-SYS-2.
+threshold-plus-debounce wording, and any change to that requirement is
+expected to flow through as a change to this constant, with
+corresponding re-verification of TC-PCF-3 and TC-SYS-2.
 
 ## Interfaces
 
-- Consumes: smoothed flow estimate (L/min x100) from the Flow Estimation
+- Consumes: smoothed link quality score from the Link Quality Estimation
   Unit, at 1 Hz.
-- Produces: latched alarm state, read by the on-device LED/buzzer driver
-  (IFACE-PCF-2).
-- Produces: (implicitly) the trigger for clinical-channel alarm event
-  telemetry via the Telemetry Publisher Unit.
+- Produces: latched Degraded Link state, read by the host application
+  notification surface (IFACE-PCF-2).
+- Produces: (implicitly) the trigger for a link-state event on the
+  clinical channel via the Telemetry Stream Unit.
 
 ## Diagram
 
 ```mermaid
 flowchart TD
-    F[Smoothed flow estimate] --> C{Below LOW_FLOW_ALARM_THRESHOLD?}
+    F[Smoothed link quality score] --> C{Below DEGRADED_LINK_THRESHOLD?}
     C -->|yes| INC[Increment seconds-below counter]
     C -->|no| RST[Reset counter to 0]
     INC --> D{Counter > debounce window?}
-    D -->|yes| LATCH[Latch ALARM_STATE_LOW_FLOW]
+    D -->|yes| LATCH[Latch LINK_STATE_DEGRADED]
     D -->|no| WAIT[Continue monitoring]
-    LATCH --> LED[LED + buzzer indicator]
-    ACK[On-device acknowledge] --> CLEAR[Clear latch + reset counter]
+    LATCH --> UI[Degraded Link notification in host application]
+    ACK[Host application acknowledge] --> CLEAR[Clear latch + reset counter]
     LATCH -.-> ACK
 ```

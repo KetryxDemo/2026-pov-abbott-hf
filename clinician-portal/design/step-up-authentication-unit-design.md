@@ -11,40 +11,45 @@ itemFulfills: KXITM5NVJWH0C3A88T8QCD2RYP1PN62
 ## Purpose
 
 The Step-Up Authentication Unit forces a clinician to re-authenticate
-immediately before a pump parameter change is submitted. It is the
-control that prevents an unattended or restored session from being used
-to alter therapy.
+immediately before a system parameter change is submitted to the System
+Controller from the Settings screen, for example a pump speed or low
+speed limit change. It is the control that prevents an unattended or
+restored session from being used to alter therapy.
 
 ## Design description
 
 The unit exposes a guard, `requireStepUp()`, which the parameter-change
 flow must call before submission. The guard evaluates whether a fresh
 authentication has occurred within the step-up window; if not, it
-raises a re-authentication challenge and blocks submission until the
-challenge is satisfied.
+raises a re-authentication prompt and blocks submission until the
+prompt is satisfied.
 
 The guard is evaluated at the point of submission, not at the point the
-form is opened - a form left open past the window must still challenge.
-Equally, restoring a backgrounded session must re-evaluate the guard
-rather than re-hydrating the previous authentication context, since a
-restored session carries no evidence that the same clinician is present.
+Settings screen is opened - a parameter form left open past the window
+must still prompt. Equally, restoring a backgrounded tablet session must
+re-evaluate the guard rather than re-hydrating the previous
+authentication context, since a restored session carries no evidence
+that the same clinician is present.
 
-A satisfied challenge authorises exactly one parameter change. The unit
-does not issue a reusable elevated session.
+A satisfied prompt authorises exactly one system parameter change. The
+unit does not issue a reusable elevated session, and it makes no
+judgement about the value being submitted - range checking for speed,
+low speed limit and hematocrit belongs to the Settings screen and to the
+System Controller.
 
 ## Interfaces
 
-- Consumes: submission attempts from the pump parameter change flow.
-- Consumes: authentication state from the portal identity provider.
-- Produces: an allow or block decision, and a re-authentication challenge.
+- Consumes: submission attempts from the Settings screen parameter change flow.
+- Consumes: authentication state from the application identity provider.
+- Produces: an allow or block decision, and a re-authentication prompt.
 
 ## Diagram
 
 ```mermaid
 flowchart LR
-    submit["Parameter change<br/>submitted"] --> guard{"Fresh auth within<br/>step-up window?"}
+    submit["System parameter change<br/>submitted"] --> guard{"Fresh auth within<br/>step-up window?"}
     restore["Session restored<br/>from background"] --> guard
     guard -- "yes" --> allow["Allow this one<br/>parameter change"]
-    guard -- "no" --> challenge["Raise re-authentication<br/>challenge"]
+    guard -- "no" --> challenge["Raise re-authentication<br/>prompt"]
     challenge --> guard
 ```
