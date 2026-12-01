@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuites name="hmt-app unit tests">
-  <testsuite name="hmt_clinical" tests="7" failures="0" errors="0" skipped="0" time="1.04">
+<testsuites name="hmt-app unit tests" tests="16" failures="1">
+  <testsuite name="hmt_clinical" tests="7" failures="1" errors="0" skipped="0" time="1.04">
     <testcase classname="hmt_clinical" name="ClinicalScreen renders four pump panels" time="0.41">
       <properties><property name="tested-item-id" value="sdd-hmt-clinical" /></properties>
     </testcase>
@@ -21,6 +21,10 @@
     </testcase>
     <testcase classname="hmt_clinical" name="PumpSpeedHeader places Hematocrit percent sign per locale (ar_EG, he_IL)" time="0.09">
       <properties><property name="tested-item-id" value="unit-hmt-clinical-speed-panel" /></properties>
+      <failure message="Hematocrit percent sign placement differs from Home panel for ar_EG" type="TestFailure">Expected: '%35' (locale-formatted, matches Home panel)
+  Actual: '35%' (Pump Speed panel, hard-coded suffix)
+Locale: ar_EG (RTL). Same result for he_IL.
+package:hmt_clinical/pump_speed/pump_speed_header_test.dart 88:7</failure>
     </testcase>
   </testsuite>
   <testsuite name="hmt_charts_gauges" tests="4" failures="0" errors="0" skipped="0" time="0.26">
