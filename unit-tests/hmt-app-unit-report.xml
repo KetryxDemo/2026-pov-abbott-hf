@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="hmt-app unit tests">
+  <testsuite name="hmt_clinical" tests="7" failures="0" errors="0" skipped="0" time="1.04">
+    <testcase classname="hmt_clinical" name="ClinicalScreen renders four pump panels" time="0.41">
+      <properties><property name="tested-item-id" value="sdd-hmt-clinical" /></properties>
+    </testcase>
+    <testcase classname="hmt_clinical" name="ClinicalScreen routes Start/Stop and Implant Checklist through NavigationCubit" time="0.22">
+      <properties><property name="tested-item-id" value="sdd-hmt-clinical" /></properties>
+    </testcase>
+    <testcase classname="hmt_clinical" name="PumpSpeedHeader shows Fixed Speed and Low Limit with RPM suffix" time="0.08">
+      <properties><property name="tested-item-id" value="unit-hmt-clinical-speed-panel" /></properties>
+    </testcase>
+    <testcase classname="hmt_clinical" name="PumpSpeedHeader renders dashes when validity flag is false" time="0.07">
+      <properties><property name="tested-item-id" value="unit-hmt-clinical-speed-panel" /></properties>
+    </testcase>
+    <testcase classname="hmt_clinical" name="PumpSpeedHeader refreshes values on first frame after comms restored" time="0.12">
+      <properties><property name="tested-item-id" value="unit-hmt-clinical-speed-panel" /></properties>
+    </testcase>
+    <testcase classname="hmt_clinical" name="PumpSpeedHeader shows Hematocrit last-modified in controller local date" time="0.05">
+      <properties><property name="tested-item-id" value="unit-hmt-clinical-speed-panel" /></properties>
+    </testcase>
+    <testcase classname="hmt_clinical" name="PumpSpeedHeader places Hematocrit percent sign per locale (ar_EG, he_IL)" time="0.09">
+      <properties><property name="tested-item-id" value="unit-hmt-clinical-speed-panel" /></properties>
+    </testcase>
+  </testsuite>
+  <testsuite name="hmt_charts_gauges" tests="4" failures="0" errors="0" skipped="0" time="0.26">
+    <testcase classname="hmt_charts_gauges" name="FlowChart renders a gap for an invalid sample instead of dropping to 0" time="0.11">
+      <properties><property name="tested-item-id" value="unit-hmt-clinical-charts-gauges" /></properties>
+    </testcase>
+    <testcase classname="hmt_charts_gauges" name="FlowGauge always shows the LPM unit suffix" time="0.04">
+      <properties><property name="tested-item-id" value="unit-hmt-clinical-charts-gauges" /></properties>
+    </testcase>
+    <testcase classname="hmt_charts_gauges" name="SpeedChart y-axis scales to the next multiple of 1000 RPM" time="0.06">
+      <properties><property name="tested-item-id" value="unit-hmt-clinical-charts-gauges" /></properties>
+    </testcase>
+    <testcase classname="hmt_charts_gauges" name="Out-of-range speed renders as ---- RPM" time="0.05">
+      <properties><property name="tested-item-id" value="unit-hmt-clinical-charts-gauges" /></properties>
+    </testcase>
+  </testsuite>
+  <testsuite name="hmt_pump" tests="3" failures="0" errors="0" skipped="0" time="0.29">
+    <testcase classname="hmt_pump" name="StartStopButton shows START PUMP with play icon when pumpCanStart" time="0.06">
+      <properties><property name="tested-item-id" value="unit-hmt-clinical-pump-buttons" /></properties>
+    </testcase>
+    <testcase classname="hmt_pump" name="StartStopButton shows STOP PUMP with stop icon when running" time="0.05">
+      <properties><property name="tested-item-id" value="unit-hmt-clinical-pump-buttons" /></properties>
+    </testcase>
+    <testcase classname="hmt_pump" name="Pump start requires clinician re-authentication before command send" time="0.18">
+      <properties><property name="tested-item-id" value="unit-hmt-clinical-pump-buttons" /></properties>
+    </testcase>
+  </testsuite>
+  <testsuite name="hmt_history" tests="2" failures="0" errors="0" skipped="0" time="0.23">
+    <testcase classname="hmt_history" name="Trend chart converts downsampled flow to LPM before low-flow check" time="0.14">
+      <properties><property name="tested-item-id" value="unit-cp-2" /></properties>
+    </testcase>
+    <testcase classname="hmt_history" name="Annotation anchors to nearest sample timestamp" time="0.09">
+      <properties><property name="tested-item-id" value="unit-cp-27" /></properties>
+    </testcase>
+  </testsuite>
+</testsuites>

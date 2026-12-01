@@ -1,0 +1,35 @@
+name: Unit tests
+
+# Manual only. Every run creates a new Ketryx build and its executions cannot be
+# deleted, so results are reported deliberately from the Actions tab.
+on:
+  workflow_dispatch:
+    inputs:
+      ketryx-version:
+        description: 'Application project version ID to report results against'
+        required: true
+        default: 'KXVSN01KZVNWFY8ER1S3CXQQBYXBYYD'
+env:
+  DEFAULT_KETRYX_VERSION: 'KXVSN01KZVNWFY8ER1S3CXQQBYXBYYD'
+
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # In the real pipeline this step is `flutter test --machine | tojunit`
+      # per package. The demo reports the committed sample report instead.
+      - name: Collect unit test report
+        run: test -s unit-tests/hmt-app-unit-report.xml
+
+      - name: Report results to Ketryx
+        if: always()
+        uses: Ketryx/ketryx-github-action@v1
+        with:
+          ketryx-url: https://demo.ketryx.com
+          project: KXPRJ01KZVKKNJCE738W6B4NN5EG6GP
+          version: ${{ inputs.ketryx-version || env.DEFAULT_KETRYX_VERSION }}
+          api-key: ${{ secrets.KETRYX_API_KEY }}
+          build-name: hmt-app-unit-tests
+          test-junit-path: unit-tests/hmt-app-unit-report.xml
