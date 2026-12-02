@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <testsuites name="hmt-app unit tests">
-  <testsuite name="hmt_clinical" tests="7" failures="0" errors="0" skipped="0" time="1.04">
+  <testsuite name="hmt_clinical" tests="8" failures="0" errors="0" skipped="0" time="1.04">
     <testcase classname="hmt_clinical" name="ClinicalScreen renders four pump panels" time="0.41">
       <properties><property name="tested-item-id" value="sdd-hmt-clinical" /></properties>
     </testcase>
@@ -20,6 +20,9 @@
       <properties><property name="tested-item-id" value="unit-hmt-clinical-speed-panel" /></properties>
     </testcase>
     <testcase classname="hmt_clinical" name="PumpSpeedHeader places Hematocrit percent sign per locale (ar_EG, he_IL)" time="0.09">
+      <properties><property name="tested-item-id" value="unit-hmt-clinical-speed-panel" /></properties>
+    </testcase>
+    <testcase classname="hmt_clinical" name="HematocritFormatter renders the same percent placement on the Home and Pump Speed panels (ar_EG, he_IL)" time="0.06">
       <properties><property name="tested-item-id" value="unit-hmt-clinical-speed-panel" /></properties>
     </testcase>
   </testsuite>
