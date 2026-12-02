@@ -26,7 +26,10 @@ Screen SDD).
   - A value is shown only when its validity flag is true. Otherwise it
     renders as dashes (`----`).
   - Fixed Speed and Low Limit carry the `RPM` suffix. Hematocrit carries
-    `%`, placed according to the active locale's number format.
+    `%`, placed according to the active locale's number format. The value is
+    formatted with the shared `HematocritFormatter` (the same formatter the
+    Home panel uses), so `%` placement is identical on every panel in
+    right-to-left locales (ar_EG, he_IL).
   - The Hematocrit last-modified date is shown in the controller's local
     date. The controller stores the date only, with no time.
 - **Refresh:** the strip re-evaluates validity on every state emission,
@@ -38,10 +41,16 @@ Screen SDD).
 |---|---|---|
 | HMTFSW-6822 / FLEX-933 | Hematocrit last-modified date shown in UTC (±1 day) | Local-date display |
 | HMTFSW-7541 / FLEX-994 | PI, Fixed Speed, Low Limit and Hematocrit stay as dashes after comms restored while the Communication Fault alarm is active | Refresh on every state emission |
-| HMTFSW-7615 | Hematocrit `%` placement differs between panels in Arabic and Hebrew | Locale-driven `%` placement |
 
-All three are deferred (use as is). A change to this unit should
-re-verify all three.
+FLEX-933 and FLEX-994 remain deferred (use as is). A change to this unit should
+re-verify both.
+
+## Resolved by this change
+
+| Anomaly | Fix |
+|---|---|
+| HMTFSW-7615 | Hematocrit `%` is now formatted by the shared `HematocritFormatter`, matching the Home panel in Arabic and Hebrew |
+
 
 ## Interfaces
 
