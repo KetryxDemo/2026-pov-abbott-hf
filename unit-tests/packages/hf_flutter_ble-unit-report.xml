@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="hf_flutter_ble unit tests" tests="4" failures="0">
+  <testsuite name="hf_flutter_ble" tests="4" failures="0" errors="0" skipped="0">
+    <testcase classname="hf_flutter_ble" name="LinkQualityEstimator reports degraded below the RSSI threshold" time="0.10">
+      <properties><property name="tested-item-id" value="KXITM42B8DXEBYN83VS7WED933421DH" /></properties>
+    </testcase>
+    <testcase classname="hf_flutter_ble" name="LinkQualityEstimator smooths transient RSSI dips" time="0.81">
+      <properties><property name="tested-item-id" value="KXITM42B8DXEBYN83VS7WED933421DH" /></properties>
+    </testcase>
+    <testcase classname="hf_flutter_ble" name="ConnectionStatus surfaces Connecting, Connected and Lost states" time="0.62">
+      <properties><property name="tested-item-id" value="KXITM6JNKHH5ZAN8HXBDK7G897D5B2V" /></properties>
+    </testcase>
+    <testcase classname="hf_flutter_ble" name="ConnectionStatus clears the Lost state after reconnect" time="0.43">
+      <properties><property name="tested-item-id" value="KXITM6JNKHH5ZAN8HXBDK7G897D5B2V" /></properties>
+    </testcase>
+  </testsuite>
+</testsuites>
