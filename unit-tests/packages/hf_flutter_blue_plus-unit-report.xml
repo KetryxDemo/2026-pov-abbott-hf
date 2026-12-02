@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="hf_flutter_blue_plus unit tests" tests="5" failures="0">
+  <testsuite name="hf_flutter_blue_plus" tests="5" failures="0" errors="0" skipped="0">
+    <testcase classname="hf_flutter_blue_plus" name="Scanner lists advertising controllers after an intentional disconnect" time="0.10">
+      <properties><property name="tested-item-id" value="KXITM6JNKHH5ZAN8HXBDK7G897D5B2V" /></properties>
+    </testcase>
+    <testcase classname="hf_flutter_blue_plus" name="DegradedLinkIndicator shows within 2 seconds of degraded link quality" time="0.81">
+      <properties><property name="tested-item-id" value="KXITM15KDQ9B79H9KB9E7ZF7WRXZY84" /></properties>
+    </testcase>
+    <testcase classname="hf_flutter_blue_plus" name="DegradedLinkIndicator hides when link quality recovers" time="0.62">
+      <properties><property name="tested-item-id" value="KXITM15KDQ9B79H9KB9E7ZF7WRXZY84" /></properties>
+    </testcase>
+    <testcase classname="hf_flutter_blue_plus" name="LinkHealthAlarm raises after sustained link loss" time="0.43">
+      <properties><property name="tested-item-id" value="KXITM7CV4MEZDVP93W8N9JGS1C4DHKX" /></properties>
+    </testcase>
+    <testcase classname="hf_flutter_blue_plus" name="LinkHealthAlarm does not raise on a single dropped packet" time="0.24">
+      <properties><property name="tested-item-id" value="KXITM7CV4MEZDVP93W8N9JGS1C4DHKX" /></properties>
+    </testcase>
+  </testsuite>
+</testsuites>
