@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="hf_flutter_comms unit tests" tests="7" failures="0">
+  <testsuite name="hf_flutter_comms" tests="7" failures="0" errors="0" skipped="0">
+    <testcase classname="hf_flutter_comms" name="DeviceSessionCubit emits connected after successful pairing handshake" time="0.10">
+      <properties><property name="tested-item-id" value="KXITM5NRKWKQGPJ8CQ8EW2M1G7Z387E" /></properties>
+    </testcase>
+    <testcase classname="hf_flutter_comms" name="DeviceSessionCubit re-establishes session after keepalive timeout" time="0.81">
+      <properties><property name="tested-item-id" value="KXITM5NRKWKQGPJ8CQ8EW2M1G7Z387E" /></properties>
+    </testcase>
+    <testcase classname="hf_flutter_comms" name="Session token is rejected when the client is unpaired" time="0.62">
+      <properties><property name="tested-item-id" value="KXITM5NRKWKQGPJ8CQ8EW2M1G7Z387E" /></properties>
+    </testcase>
+    <testcase classname="hf_flutter_comms" name="TelemetryStream delivers samples in source-time order" time="0.43">
+      <properties><property name="tested-item-id" value="KXITM36F4SAWYQA90E8B8X3Z6Z0BH6H" /></properties>
+    </testcase>
+    <testcase classname="hf_flutter_comms" name="TelemetryStream flags samples older than the freshness limit as stale" time="0.24">
+      <properties><property name="tested-item-id" value="KXITM36F4SAWYQA90E8B8X3Z6Z0BH6H" /></properties>
+    </testcase>
+    <testcase classname="hf_flutter_comms" name="Envelope v2 decoder rejects frames with a bad CRC" time="0.95">
+      <properties><property name="tested-item-id" value="KXITM0RYKZKP18S9ZHRV61S8QP1NVHW" /></properties>
+    </testcase>
+    <testcase classname="hf_flutter_comms" name="Envelope v2 encoder round-trips all controller message types" time="0.76">
+      <properties><property name="tested-item-id" value="KXITM0RYKZKP18S9ZHRV61S8QP1NVHW" /></properties>
+    </testcase>
+  </testsuite>
+</testsuites>
