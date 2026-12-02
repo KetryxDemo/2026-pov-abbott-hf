@@ -31,5 +31,6 @@ jobs:
           project: KXPRJ01KZVKKNJCE738W6B4NN5EG6GP
           version: ${{ inputs.ketryx-version || env.DEFAULT_KETRYX_VERSION }}
           api-key: ${{ secrets.KETRYX_API_KEY }}
+          commit-sha: ${{ github.sha }}
           build-name: hmt-app-unit-tests
           test-junit-path: unit-tests/hmt-app-unit-report.xml
