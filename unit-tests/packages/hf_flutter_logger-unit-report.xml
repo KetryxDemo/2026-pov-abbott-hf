@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="hf_flutter_logger unit tests" tests="4" failures="0">
+  <testsuite name="hf_flutter_logger" tests="4" failures="0" errors="0" skipped="0">
+    <testcase classname="hf_flutter_logger" name="Logger writes structured entries to the rotating log file" time="0.10">
+      <properties><property name="tested-item-id" value="KXITM4W0ENR8G3R9WDT4NTW6P6HCVVN" /></properties>
+    </testcase>
+    <testcase classname="hf_flutter_logger" name="Log rotation keeps the configured number of files" time="0.81">
+      <properties><property name="tested-item-id" value="KXITM4W0ENR8G3R9WDT4NTW6P6HCVVN" /></properties>
+    </testcase>
+    <testcase classname="hf_flutter_logger" name="Log retrieval status shows plain-language states" time="0.62">
+      <properties><property name="tested-item-id" value="KXITM0TERHJAWGG9PPAW4TR86Y7MM4B" /></properties>
+    </testcase>
+    <testcase classname="hf_flutter_logger" name="Retrieval status widget reports progress until download completes" time="0.43">
+      <properties><property name="tested-item-id" value="KXITM3GAV44R9S085R8WPH14T82RJ5P" /></properties>
+    </testcase>
+  </testsuite>
+</testsuites>
