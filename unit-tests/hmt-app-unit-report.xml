@@ -48,12 +48,64 @@
       <properties><property name="tested-item-id" value="unit-hmt-clinical-pump-buttons" /></properties>
     </testcase>
   </testsuite>
-  <testsuite name="hmt_history" tests="2" failures="0" errors="0" skipped="0" time="0.23">
+  <testsuite name="hmt_history" tests="4" failures="0" errors="0" skipped="0" time="0.23">
     <testcase classname="hmt_history" name="Trend chart converts downsampled flow to LPM before low-flow check" time="0.14">
       <properties><property name="tested-item-id" value="unit-cp-2" /></properties>
     </testcase>
     <testcase classname="hmt_history" name="Annotation anchors to nearest sample timestamp" time="0.09">
       <properties><property name="tested-item-id" value="unit-cp-27" /></properties>
+    </testcase>
+    <testcase classname="hmt_history" name="History screen renders unit suffix on every value" time="0.10">
+      <properties><property name="tested-item-id" value="gui-cp-1" /></properties>
+    </testcase>
+    <testcase classname="hmt_history" name="History screen renders data gaps instead of interpolated lines" time="0.08">
+      <properties><property name="tested-item-id" value="gui-cp-1" /></properties>
+    </testcase>
+  </testsuite>
+  <testsuite name="hmt_audit" tests="3" failures="0" errors="0" skipped="0" time="0.30">
+    <testcase classname="hmt_audit" name="Pump data access writes an audit entry with clinician, patient, action and range" time="0.07">
+      <properties><property name="tested-item-id" value="unit-cp-3" /></properties>
+    </testcase>
+    <testcase classname="hmt_audit" name="Alarm acknowledgement writes one append-only entry with server timestamp" time="0.06">
+      <properties><property name="tested-item-id" value="unit-cp-5" /></properties>
+    </testcase>
+    <testcase classname="hmt_audit" name="Alarm acknowledgement write failure leaves the alarm unacknowledged" time="0.05">
+      <properties><property name="tested-item-id" value="unit-cp-5" /></properties>
+    </testcase>
+  </testsuite>
+  <testsuite name="hmt_alarm_history" tests="4" failures="0" errors="0" skipped="0" time="0.30">
+    <testcase classname="hmt_alarm_history" name="Alarm history is clamped to 30 days and ordered newest first" time="0.09">
+      <properties><property name="tested-item-id" value="unit-cp-21" /></properties>
+    </testcase>
+    <testcase classname="hmt_alarm_history" name="Late-arriving alarms land in their true time position" time="0.07">
+      <properties><property name="tested-item-id" value="unit-cp-21" /></properties>
+    </testcase>
+    <testcase classname="hmt_alarm_history" name="Empty severity selection returns all rows" time="0.04">
+      <properties><property name="tested-item-id" value="unit-cp-22" /></properties>
+    </testcase>
+    <testcase classname="hmt_alarm_history" name="Severity filter keeps only rows in the selected set" time="0.04">
+      <properties><property name="tested-item-id" value="unit-cp-22" /></properties>
+    </testcase>
+  </testsuite>
+  <testsuite name="hmt_auth" tests="2" failures="0" errors="0" skipped="0" time="0.30">
+    <testcase classname="hmt_auth" name="Authentication screen shows no pump data before MFA completes" time="0.11">
+      <properties><property name="tested-item-id" value="gui-cp-2" /></properties>
+    </testcase>
+    <testcase classname="hmt_auth" name="Restored session re-enters the authentication screen" time="0.09">
+      <properties><property name="tested-item-id" value="gui-cp-2" /></properties>
+    </testcase>
+  </testsuite>
+  <testsuite name="hmt_retrieval" tests="2" failures="0" errors="0" skipped="0" time="0.30">
+    <testcase classname="hmt_retrieval" name="fetchLogWindow returns typed samples for the requested window" time="0.12">
+      <properties><property name="tested-item-id" value="unit-cp-1" /></properties>
+    </testcase>
+    <testcase classname="hmt_retrieval" name="isStale flags a window older than the max-age threshold" time="0.05">
+      <properties><property name="tested-item-id" value="unit-cp-1" /></properties>
+    </testcase>
+  </testsuite>
+  <testsuite name="hmt_data_age" tests="1" failures="0" errors="0" skipped="0" time="0.30">
+    <testcase classname="hmt_data_age" name="Data-age badge switches to stale presentation when the envelope staleness flag is set" time="0.08">
+      <properties><property name="tested-item-id" value="KXITM3YT11DYDPQ9PHSQFVJAGY0Y5HH" /></properties>
     </testcase>
   </testsuite>
 </testsuites>
