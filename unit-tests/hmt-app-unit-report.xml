@@ -108,4 +108,42 @@
       <properties><property name="tested-item-id" value="KXITM3YT11DYDPQ9PHSQFVJAGY0Y5HH" /></properties>
     </testcase>
   </testsuite>
+  <testsuite name="hmt_step_up" tests="5" failures="0" errors="0" skipped="0" time="0.40">
+    <testcase classname="hmt_step_up" name="requireStepUp blocks a parameter change with no fresh authentication" time="0.07">
+      <properties><property name="tested-item-id" value="unit-cp-7" /></properties>
+    </testcase>
+    <testcase classname="hmt_step_up" name="requireStepUp allows submission inside the step-up window" time="0.07">
+      <properties><property name="tested-item-id" value="unit-cp-7" /></properties>
+    </testcase>
+    <testcase classname="hmt_step_up" name="Step-up grant is held in memory only and never persisted" time="0.07">
+      <properties><property name="tested-item-id" value="unit-cp-25" /></properties>
+    </testcase>
+    <testcase classname="hmt_step_up" name="Step-up grant is cleared when a session is restored from background" time="0.07">
+      <properties><property name="tested-item-id" value="unit-cp-25" /></properties>
+    </testcase>
+    <testcase classname="hmt_step_up" name="Clinician identity change invalidates the cached step-up grant" time="0.07">
+      <properties><property name="tested-item-id" value="unit-cp-24" /></properties>
+    </testcase>
+  </testsuite>
+  <testsuite name="hmt_export" tests="2" failures="0" errors="0" skipped="0" time="0.40">
+    <testcase classname="hmt_export" name="Alarm history block covers the same window as the exported samples" time="0.07">
+      <properties><property name="tested-item-id" value="unit-cp-23" /></properties>
+    </testcase>
+    <testcase classname="hmt_export" name="exportLogWindow includes samples and clinician annotations for the window" time="0.07">
+      <properties><property name="tested-item-id" value="unit-cp-4" /></properties>
+    </testcase>
+  </testsuite>
+  <testsuite name="hmt_periodic_log" tests="2" failures="0" errors="0" skipped="0" time="0.40">
+    <testcase classname="hmt_periodic_log" name="Periodic log flow values are emitted as MeasuredValue with LPM unit" time="0.07">
+      <properties><property name="tested-item-id" value="unit-cp-26" /></properties>
+    </testcase>
+    <testcase classname="hmt_periodic_log" name="Downsampled periodic log points keep their unit" time="0.07">
+      <properties><property name="tested-item-id" value="unit-cp-26" /></properties>
+    </testcase>
+  </testsuite>
+  <testsuite name="hmt_patient_list" tests="1" failures="0" errors="0" skipped="0" time="0.40">
+    <testcase classname="hmt_patient_list" name="applyPatientListFilter filters by assigned clinician without changing authorisation" time="0.07">
+      <properties><property name="tested-item-id" value="unit-cp-6" /></properties>
+    </testcase>
+  </testsuite>
 </testsuites>
