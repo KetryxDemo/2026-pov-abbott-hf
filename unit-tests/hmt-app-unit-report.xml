@@ -146,4 +146,12 @@
       <properties><property name="tested-item-id" value="unit-cp-6" /></properties>
     </testcase>
   </testsuite>
+  <testsuite name="hmt_power_source" tests="2" failures="0" errors="0" skipped="0" time="0.20">
+    <testcase classname="hmt_power_source" name="PowerSourceIndicator maps mains and battery to the approved labels" time="0.06">
+      <properties><property name="tested-item-id" value="KXITM531MNSCKQW92ABE7E1YTBWSCR3" /></properties>
+    </testcase>
+    <testcase classname="hmt_power_source" name="PowerSourceIndicator shows Unknown when the power-source field is missing" time="0.05">
+      <properties><property name="tested-item-id" value="KXITM531MNSCKQW92ABE7E1YTBWSCR3" /></properties>
+    </testcase>
+  </testsuite>
 </testsuites>
