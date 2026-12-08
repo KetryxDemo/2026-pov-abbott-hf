@@ -6,11 +6,11 @@ on:
   workflow_dispatch:
     inputs:
       ketryx-version:
-        description: 'Application project version ID to report results against'
+        description: 'Application project version ID to report results against (default: Application 1.1)'
         required: true
-        default: 'KXVSN01KZVNWFY8ER1S3CXQQBYXBYYD'
+        default: 'KXVSN01KZVNWGSZE70SH90ACG1P1P3J'
 env:
-  DEFAULT_KETRYX_VERSION: 'KXVSN01KZVNWFY8ER1S3CXQQBYXBYYD'
+  DEFAULT_KETRYX_VERSION: 'KXVSN01KZVNWGSZE70SH90ACG1P1P3J'
 
 jobs:
   unit-tests:

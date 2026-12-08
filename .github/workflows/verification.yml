@@ -7,11 +7,11 @@ on:
   workflow_dispatch:
     inputs:
       ketryx-version:
-        description: 'Ketryx version ID to report results against'
+        description: 'Ketryx version ID to report results against (default: HMT System 1.1)'
         required: true
-        default: 'KXVSN01KZVNWD6JEB6BJVC044GEMCG9'
+        default: 'KXVSN01KZVNWE4TE9KVGK4Y6DMTQNDB'
 env:
-  DEFAULT_KETRYX_VERSION: 'KXVSN01KZVNWD6JEB6BJVC044GEMCG9'
+  DEFAULT_KETRYX_VERSION: 'KXVSN01KZVNWE4TE9KVGK4Y6DMTQNDB'
 
 jobs:
   system-verification:

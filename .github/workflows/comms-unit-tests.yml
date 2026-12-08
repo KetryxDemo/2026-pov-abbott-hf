@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       ketryx-version:
-        description: 'Comms Layer project version ID to report results against'
+        description: 'Comms Layer project version ID to report results against (default: Comms Layer 1.1)'
         required: true
         default: 'KXVSN01KZVNWEJVEWN9HQNTSCKRYQ16'
 
