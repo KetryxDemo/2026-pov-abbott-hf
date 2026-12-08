@@ -1,0 +1,34 @@
+name: Comms Layer unit tests
+
+# Manual only. Every run creates a new Ketryx build and its executions cannot be
+# deleted, so results are reported deliberately from the Actions tab.
+on:
+  workflow_dispatch:
+    inputs:
+      ketryx-version:
+        description: 'Comms Layer project version ID to report results against'
+        required: true
+        default: 'KXVSN01KZVNWEJVEWN9HQNTSCKRYQ16'
+
+jobs:
+  comms-unit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # In the real pipeline this step runs the telemetry-gateway unit suite and
+      # converts it to JUnit. The demo reports the committed sample report instead.
+      - name: Collect unit test report
+        run: test -s unit-tests/comms-layer-unit-report.xml
+
+      - name: Report results to Ketryx
+        if: always()
+        uses: Ketryx/ketryx-github-action@v1
+        with:
+          ketryx-url: https://demo.ketryx.com
+          project: KXPRJ01KZVKKMSKE7FVRE2Y73GQ3DVX
+          version: ${{ inputs.ketryx-version }}
+          api-key: ${{ secrets.KETRYX_API_KEY }}
+          commit-sha: ${{ github.sha }}
+          build-name: comms-layer-unit-tests
+          test-junit-path: unit-tests/comms-layer-unit-report.xml

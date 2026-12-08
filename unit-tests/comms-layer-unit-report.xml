@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="comms-layer-unit-tests" tests="3" failures="0" errors="0" time="0.31">
+  <testsuite name="comms_setpoint_guard" tests="3" failures="0" errors="0" time="0.31">
+    <testcase classname="comms_setpoint_guard" name="Setpoint on an authenticated, paired session is forwarded to the System Controller" time="0.09">
+      <properties><property name="tested-item-id" value="KXITM7DEV8C7Z6S9N8R351X54S1T4E7" /></properties>
+    </testcase>
+    <testcase classname="comms_setpoint_guard" name="Setpoint with a missing, expired or unpaired session token is dropped with a rejection reason" time="0.12">
+      <properties><property name="tested-item-id" value="KXITM7DEV8C7Z6S9N8R351X54S1T4E7" /></properties>
+    </testcase>
+    <testcase classname="comms_setpoint_guard" name="Rejected setpoint attempt is written to the security event log with timestamp and source" time="0.10">
+      <properties><property name="tested-item-id" value="KXITM7DEV8C7Z6S9N8R351X54S1T4E7" /></properties>
+    </testcase>
+  </testsuite>
+</testsuites>
