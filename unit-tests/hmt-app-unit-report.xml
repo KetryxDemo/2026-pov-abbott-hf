@@ -162,4 +162,20 @@
       <properties><property name="tested-item-id" value="KXITM40RS2JXZXF95QAH1FMSTF0JVYS" /></properties>
     </testcase>
   </testsuite>
+  <testsuite name="hmt_session_timeout" tests="2" failures="0" errors="0" skipped="0" time="0.14">
+    <testcase classname="hmt_session_timeout" name="Inactivity timer expiry clears the session and returns to the authentication screen" time="0.08">
+      <properties><property name="tested-item-id" value="unit-cp-28" /></properties>
+    </testcase>
+    <testcase classname="hmt_session_timeout" name="Background telemetry updates do not reset the inactivity timer" time="0.06">
+      <properties><property name="tested-item-id" value="unit-cp-28" /></properties>
+    </testcase>
+  </testsuite>
+  <testsuite name="hmt_periodic_log_window" tests="2" failures="0" errors="0" skipped="0" time="0.12">
+    <testcase classname="hmt_periodic_log_window" name="Selected window drives both the retrieval request and the chart range" time="0.07">
+      <properties><property name="tested-item-id" value="unit-cp-29" /></properties>
+    </testcase>
+    <testcase classname="hmt_periodic_log_window" name="Window longer than available data shows the actual covered range" time="0.05">
+      <properties><property name="tested-item-id" value="unit-cp-29" /></properties>
+    </testcase>
+  </testsuite>
 </testsuites>
