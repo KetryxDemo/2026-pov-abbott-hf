@@ -41,9 +41,16 @@ applies to rpm for speed and W for power; pulsatility index is unitless
 and is labeled as PI, plotted on its own axis over the 1 to 10 range in
 which it is normally observed.
 
-Client-side downsampling runs before plotting on long windows. The
-downsampling pass operates on values already in their display units, so
-the axis label and the plotted values cannot disagree.
+Client-side downsampling runs before plotting on long windows.
+Estimated flow is aggregated inside the downsampling pass in integer
+mL/min, so every downsampled flow value is converted back to LPM as the
+last step of that pass. The conversion happens before the value is
+rendered and before the sustained low flow check is evaluated: the
+`SUSTAINED_LOW_FLOW_THRESHOLD_LPM` comparison only ever sees LPM, never
+mL/min. The flow axis and series label always read LPM, and no
+downsampled flow value may reach the chart, the tooltip or the low flow
+check in any other unit. This is what keeps the axis label and the
+plotted values from disagreeing on long windows (FMEA-CP-1).
 
 Finally, the unit surfaces the data-age badge computed by the Pump Data
 Retrieval Unit's `isStale()` check, addressing FMEA-CP-3 (a stale log
@@ -60,11 +67,12 @@ window shown without a freshness indicator).
 
 ```mermaid
 flowchart TD
-    S[ClinicalTelemetrySample array] --> LF{estimated flow < 2.5 LPM?}
+    S[ClinicalTelemetrySample array] --> DS[Client-side downsampling]
+    DS --> CV[Convert downsampled flow mL/min to LPM]
+    CV --> LF{estimated flow < 2.5 LPM?}
     LF -->|yes| SH[Shade period as low flow]
     LF -->|no| NS[No shading]
-    S --> DS[Client-side downsampling in display units]
-    DS --> PT[Render speed rpm, flow LPM, power W, PI 1-10 with unit labels]
+    CV --> PT[Render speed rpm, flow LPM, power W, PI 1-10 with unit labels]
     ST[isStale check] -->|true| BADGE[Show data-age badge]
     ST -->|false| NB[No badge]
 ```

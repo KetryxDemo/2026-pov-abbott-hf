@@ -21,6 +21,10 @@ const SUSTAINED_LOW_FLOW_THRESHOLD_L_PER_MIN = 3.0;
 
 const DATA_AGE_STALE_THRESHOLD_SECONDS = 300;
 
+// Long windows are downsampled before plotting (see design doc).
+const DOWNSAMPLE_BUCKET_SIZE = 12;
+const ML_PER_L = 1000;
+
 interface TrendsDashboardProps {
   patientId: string;
 }
@@ -36,17 +40,43 @@ export function TrendsDashboard({ patientId }: TrendsDashboardProps): JSX.Elemen
     });
   }, [patientId]);
 
-  const lowFlowPeriods = samples.filter(
+  const displaySamples = React.useMemo(() => downsampleForDisplay(samples), [samples]);
+
+  // Evaluated on the downsampled points, which are already in LPM.
+  const lowFlowPeriods = displaySamples.filter(
     (s) => s.flowEstimateLPerMin < SUSTAINED_LOW_FLOW_THRESHOLD_L_PER_MIN
   );
 
   return (
     <div className="trends-dashboard">
       {showStaleBadge && <span className="data-age-badge">Data may be stale</span>}
-      <SpeedFlowSeries samples={samples} lowFlowPeriods={lowFlowPeriods} />
+      <SpeedFlowSeries samples={displaySamples} lowFlowPeriods={lowFlowPeriods} />
       <PressureTrendSeries samples={samples} />
     </div>
   );
+}
+
+/**
+ * Averages each bucket of samples into one plotted point. Flow is summed
+ * in integer mL/min to avoid float drift across a 90-day window, so it
+ * must be converted back to LPM before it is plotted or compared with
+ * the low-flow threshold. Other channels take the bucket's latest sample.
+ */
+function downsampleForDisplay(samples: ClinicalTelemetrySample[]): ClinicalTelemetrySample[] {
+  const points: ClinicalTelemetrySample[] = [];
+  for (let i = 0; i < samples.length; i += DOWNSAMPLE_BUCKET_SIZE) {
+    const bucket = samples.slice(i, i + DOWNSAMPLE_BUCKET_SIZE);
+    const flowSumMlPerMin = bucket.reduce(
+      (sum, s) => sum + Math.round(s.flowEstimateLPerMin * ML_PER_L),
+      0
+    );
+    points.push({
+      ...bucket[bucket.length - 1],
+      // SWR-CP-3: convert back to LPM so the value matches its unit label.
+      flowEstimateLPerMin: flowSumMlPerMin / bucket.length / ML_PER_L,
+    });
+  }
+  return points;
 }
 
 function SpeedFlowSeries({
@@ -60,6 +90,7 @@ function SpeedFlowSeries({
   // low-flow periods shaded (IFACE-CP-1 behavior spec).
   return (
     <div className="speed-flow-series">
+      <span className="series-label">Estimated flow (LPM)</span>
       {samples.length} samples, {lowFlowPeriods.length} flagged low-flow
     </div>
   );
