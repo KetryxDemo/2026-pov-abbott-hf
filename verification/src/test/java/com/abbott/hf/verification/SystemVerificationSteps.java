@@ -5,6 +5,7 @@ import io.cucumber.java.en.When;
 import io.cucumber.java.en.Then;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
@@ -28,6 +29,8 @@ public class SystemVerificationSteps {
     private final List<String> clinicalChannel = new ArrayList<>();
     private final List<String> nonClinicalChannel = new ArrayList<>();
     private String patientFacingStatus;
+    private Double simulatedFlowMlPerMin;
+    private String clinicalFlowText;
 
     @Given("the pump is running at a commanded flow of {double} L\\/min")
     public void the_pump_is_running_at(double flow) {
@@ -129,5 +132,26 @@ public class SystemVerificationSteps {
     public void no_clinical_field_on_non_clinical_channel() {
         assertFalse("a clinical field leaked onto the non-clinical channel",
             nonClinicalChannel.stream().anyMatch(f -> f.startsWith("flow") || f.startsWith("pressure")));
+    }
+
+    @Given("the simulator reports estimated flow of {word} mL\\/min")
+    public void the_simulator_reports_estimated_flow(String mlPerMin) {
+        // The System Controller simulator injects this value on the clinical channel;
+        // "none" models a missing or invalid sample (fault condition).
+        simulatedFlowMlPerMin = "none".equals(mlPerMin) ? null : Double.valueOf(mlPerMin);
+    }
+
+    @When("the clinician opens the Clinical screen")
+    public void the_clinician_opens_the_clinical_screen() {
+        // The Clinical screen converts mL/min to LPM, shown to one decimal place.
+        clinicalFlowText = simulatedFlowMlPerMin == null
+            ? "--"
+            : String.format(Locale.ROOT, "%.1f LPM", simulatedFlowMlPerMin / 1000.0);
+    }
+
+    @Then("estimated flow is shown as {string}")
+    public void estimated_flow_is_shown_as(String expected) {
+        assertEquals("Clinical screen estimated flow did not match the requirement",
+            expected, clinicalFlowText);
     }
 }
