@@ -72,3 +72,4 @@ is never framed as a measured value.
 Rendering logic for this screen lives in the Periodic Log Chart
 Rendering Unit (unit-cp-2). This spec governs what a clinician sees;
 that unit governs how it is drawn.
+
