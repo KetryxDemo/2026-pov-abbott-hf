@@ -98,7 +98,7 @@ public class SystemVerificationSteps {
         }
     }
 
-    @Given("the device reports a battery level of {int} percent")
+    @Given("the System Controller reports a battery level of {int} percent")
     public void the_device_reports_battery(int percent) {
         nonClinicalChannel.clear();
         nonClinicalChannel.add("battery");
@@ -111,7 +111,7 @@ public class SystemVerificationSteps {
         }
     }
 
-    @When("the companion app renders the device status")
+    @When("the Utility Tool renders the device status")
     public void the_companion_app_renders_status() {
         // Rendering reads only from the non-clinical channel.
     }
