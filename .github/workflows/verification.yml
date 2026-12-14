@@ -10,6 +10,10 @@ on:
         description: 'Ketryx version ID to report results against (default: HMT System 1.1)'
         required: true
         default: 'KXVSN01KZVNWE4TE9KVGK4Y6DMTQNDB'
+      features:
+        description: 'Feature files to run, relative to verification/ (default: the full suite). For a hotfix, name only the affected feature file.'
+        required: false
+        default: 'features'
 env:
   DEFAULT_KETRYX_VERSION: 'KXVSN01KZVNWE4TE9KVGK4Y6DMTQNDB'
 
@@ -27,7 +31,7 @@ jobs:
 
       - name: Run Cucumber system verification suite
         working-directory: verification
-        run: mvn -B test
+        run: mvn -B test -Dcucumber.features="${{ inputs.features || 'features' }}"
 
       # The @tests tags live in the .feature sources, where the Ketryx repo scan
       # turns them into Test Case -> requirement trace links. Stripping them from
