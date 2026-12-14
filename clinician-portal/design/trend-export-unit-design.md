@@ -42,7 +42,7 @@ for the requested range. Every sample row keeps its source timestamp and
 unit. Where the operating-parameter log has a gap, the export leaves the
 gap empty and never interpolates across it. Samples older than the
 staleness threshold set by the Pump Data Retrieval Unit are written with
-a  flag so a reviewer can tell them apart from live data.
+a `stale` flag so a reviewer can tell them apart from live data.
 
 ## Interfaces
 
