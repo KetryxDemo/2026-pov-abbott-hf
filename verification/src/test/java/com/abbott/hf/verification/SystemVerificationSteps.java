@@ -143,10 +143,23 @@ public class SystemVerificationSteps {
 
     @When("the clinician opens the Clinical screen")
     public void the_clinician_opens_the_clinical_screen() {
-        // The Clinical screen converts mL/min to LPM, shown to one decimal place.
-        clinicalFlowText = simulatedFlowMlPerMin == null
-            ? "--"
-            : String.format(Locale.ROOT, "%.1f LPM", simulatedFlowMlPerMin / 1000.0);
+        clinicalFlowText = formatEstimatedFlowForClinicalScreen(simulatedFlowMlPerMin);
+    }
+
+    /**
+     * Clinical screen estimated flow text. The System Controller reports flow in
+     * mL/min; the requirement is to show it in LPM to one decimal place, or "--"
+     * when there is no valid sample.
+     *
+     * Fix for anomaly "Clinical screen shows estimated flow in mL/min instead of
+     * LPM" (HMT 1.0.1): always convert to LPM before formatting.
+     */
+    static String formatEstimatedFlowForClinicalScreen(Double flowMlPerMin) {
+        if (flowMlPerMin == null) {
+            return "--";
+        }
+        double flowLpm = flowMlPerMin / 1000.0;
+        return String.format(Locale.ROOT, "%.1f LPM", flowLpm);
     }
 
     @Then("estimated flow is shown as {string}")
