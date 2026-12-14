@@ -3,7 +3,7 @@ itemId: unit-cp-4
 itemType: Software Item Spec
 itemTitle: Performance Data Export Unit
 Software item type: Function
-itemFulfills: KXITM6SVKDB0JYY9SSRWTMB6PRCVTSZ
+itemFulfills: KXITM6SVKDB0JYY9SSRWTMB6PRCVTSZ, KXITM6ZZ2GHDV8980EAX9R53J144MV0
 ---
 
 # Performance Data Export Unit
@@ -34,6 +34,15 @@ comment rows so the payload remains machine-readable, and the sample
 rows carry the same field set the Pump Data Retrieval Unit returns, in
 the units the Periodic Log Chart Rendering Unit displays them - rpm,
 LPM, W and unitless PI. No unit conversion happens here.
+
+### Pump performance trends
+
+The export carries speed, estimated flow, power and PI as trend columns
+for the requested range. Every sample row keeps its source timestamp and
+unit. Where the operating-parameter log has a gap, the export leaves the
+gap empty and never interpolates across it. Samples older than the
+staleness threshold set by the Pump Data Retrieval Unit are written with
+a  flag so a reviewer can tell them apart from live data.
 
 ## Interfaces
 
