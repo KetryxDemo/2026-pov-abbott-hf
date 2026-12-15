@@ -178,4 +178,12 @@
       <properties><property name="tested-item-id" value="unit-cp-29" /></properties>
     </testcase>
   </testsuite>
+  <testsuite name="hmt_battery_runtime" tests="2" failures="0" errors="0" skipped="0" time="0.08">
+    <testcase classname="hmt_battery_runtime" name="Time remaining is computed from battery level and power draw" time="0.04">
+      <properties><property name="tested-item-id" value="KXITM19QES7VAW59AQ85R3W1V07026D" /></properties>
+    </testcase>
+    <testcase classname="hmt_battery_runtime" name="Time remaining is formatted as hours and minutes and hidden on mains power" time="0.04">
+      <properties><property name="tested-item-id" value="KXITM19QES7VAW59AQ85R3W1V07026D" /></properties>
+    </testcase>
+  </testsuite>
 </testsuites>
