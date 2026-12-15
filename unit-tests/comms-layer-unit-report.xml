@@ -11,4 +11,28 @@
       <properties><property name="tested-item-id" value="KXITM7DEV8C7Z6S9N8R351X54S1T4E7" /></properties>
     </testcase>
   </testsuite>
+  <testsuite name="comms_sync_timestamp" tests="2" failures="0" errors="0" skipped="0" time="0.06">
+    <testcase classname="comms_sync_timestamp" name="Latest valid packet time is exposed to the app" time="0.03">
+      <properties><property name="tested-item-id" value="KXITM3DBWW6H73E875V3Q68T49J1C13" /></properties>
+    </testcase>
+    <testcase classname="comms_sync_timestamp" name="Timestamp is not updated by a rejected packet" time="0.03">
+      <properties><property name="tested-item-id" value="KXITM3DBWW6H73E875V3Q68T49J1C13" /></properties>
+    </testcase>
+  </testsuite>
+  <testsuite name="comms_device_identity" tests="2" failures="0" errors="0" skipped="0" time="0.06">
+    <testcase classname="comms_device_identity" name="Serial number is read during connection setup" time="0.03">
+      <properties><property name="tested-item-id" value="KXITM16KWGK5BG899ZVFSVW3Y3RBF88" /></properties>
+    </testcase>
+    <testcase classname="comms_device_identity" name="Serial number is cached for the session" time="0.03">
+      <properties><property name="tested-item-id" value="KXITM16KWGK5BG899ZVFSVW3Y3RBF88" /></properties>
+    </testcase>
+  </testsuite>
+  <testsuite name="comms_session_events" tests="2" failures="0" errors="0" skipped="0" time="0.06">
+    <testcase classname="comms_session_events" name="Connect event carries clinician ID and timestamp" time="0.03">
+      <properties><property name="tested-item-id" value="KXITM3PBMEG4W2Q8W4SNRQ0E6DGEABX" /></properties>
+    </testcase>
+    <testcase classname="comms_session_events" name="Disconnect event is emitted on link loss" time="0.03">
+      <properties><property name="tested-item-id" value="KXITM3PBMEG4W2Q8W4SNRQ0E6DGEABX" /></properties>
+    </testcase>
+  </testsuite>
 </testsuites>
