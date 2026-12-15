@@ -14,16 +14,13 @@ jobs:
         include:
           - package: hf_flutter_comms
             project: KXPRJ01KZVKKMSKE7FVRE2Y73GQ3DVX   # Comms Layer
-            version: KXVSN01KZVNWEJVEWN9HQNTSCKRYQ16   # 1.1
+            version: KXVSN01KZVNWFG1EVHS9FM1JTFPBXPW   # 2.0
           - package: hf_flutter_ble
             project: KXPRJ01KZVKKMSKE7FVRE2Y73GQ3DVX
-            version: KXVSN01KZVNWEJVEWN9HQNTSCKRYQ16
+            version: KXVSN01KZVNWFG1EVHS9FM1JTFPBXPW
           - package: hf_flutter_blue_plus
             project: KXPRJ01KZVKKMSKE7FVRE2Y73GQ3DVX
-            version: KXVSN01KZVNWEJVEWN9HQNTSCKRYQ16
-          - package: hf_flutter_logger
-            project: KXPRJ01KZVKKPA9EJQ8567B6CFNBCA8   # Utility Tool (NPS)
-            version: KXVSN01KZVNWH81EVZ94SPXNJKS60BZ   # 1.1
+            version: KXVSN01KZVNWFG1EVHS9FM1JTFPBXPW
     steps:
       - uses: actions/checkout@v4
 
